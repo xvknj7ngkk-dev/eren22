@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChefCall - Şef Kayıt</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#000; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; position:relative; }
+
+/* Arkaplan animasyonu */
+.particle { position:absolute; border-radius:50%; background:rgba(255,255,255,0.05); animation: float 30s linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0);} 50% { transform: translateY(-300px) translateX(200px);} 100% { transform: translateY(0) translateX(0);} }
+
+/* Container */
+.container { background: rgba(30,30,30,0.95); padding:60px 50px; border-radius:25px; max-width:600px; width:95%; box-shadow:0 0 20px rgba(255,0,0,0.3); position:relative; z-index:1; }
+
+/* Başlık sade */
+h1 { text-align:center; font-size:3rem; margin-bottom:20px; color:#fff; }
+h1 span { color:#ff0000; }
+
+/* Form */
+form { display:flex; flex-direction:column; gap:20px; position:relative; }
+
+/* Floating labels */
+.input-group { position:relative; }
+.input-group input, .input-group[type=file] { width:100%; background:#111; border:1px solid #444; padding:18px 15px; border-radius:12px; color:#fff; font-size:1rem; transition:0.3s; }
+.input-group input:focus, .input-group[type=file]:focus { border-color:#ff0000; outline:none; }
+.input-group label { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#aaa; pointer-events:none; transition:0.3s; }
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label { top:-10px; left:15px; font-size:0.8rem; color:#ff0000; background:#000; padding:0 5px; }
+
+/* Şifre göster/gizle */
+.toggle-password { position:absolute; right:15px; top:50%; transform:translateY(-50%); cursor:pointer; color:#ff0000; font-weight:bold; transition:0.3s; }
+.toggle-password:hover { color:#fff; }
+
+/* Password strength */
+.strength-bar { height:8px; border-radius:5px; background:#444; overflow:hidden; }
+.strength-fill { height:100%; width:0%; background:#ff0000; transition:0.3s; }
+
+/* Checkbox */
+.checkbox { display:flex; align-items:flex-start; gap:10px; font-size:0.9rem; margin-top:5px; }
+.checkbox input { width:auto; margin-top:3px; }
+
+/* Button */
+button { background:#ff0000; color:#fff; padding:18px; border:none; border-radius:12px; font-size:1.2rem; cursor:pointer; transition:0.3s; margin-top:10px; }
+button:hover { background:#fff; color:#ff0000; transform:scale(1.03); }
+
+/* Social login */
+.social-login { display:flex; justify-content:center; gap:10px; margin-top:20px; }
+.social-btn { width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:0.3s; border:none; }
+.social-btn svg { width:28px; height:28px; }
+.social-btn:hover { transform:scale(1.15); }
+.social-btn.apple { background:#fff; color:#000; }
+.social-btn.facebook { background:#1877F2; color:#fff; }
+.social-btn.linkedin { background:#0A66C2; color:#fff; }
+
+/* Success checkmark */
+.success-check { display:none; text-align:center; font-size:3rem; color:#00ff00; margin-top:10px; animation: pop 0.5s ease forwards; }
+@keyframes pop { 0% {transform:scale(0);} 100% {transform:scale(1);} }
+
+/* Responsive */
+@media(max-width:600px){
+    .container { padding:40px 30px; }
+    h1 { font-size:2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Parçacıklar -->
+<div class="particle" style="width:20px;height:20px;top:5%;left:10%;"></div>
+<div class="particle" style="width:25px;height:25px;top:40%;left:80%;"></div>
+<div class="particle" style="width:15px;height:15px;top:70%;left:30%;"></div>
+<div class="particle" style="width:30px;height:30px;top:25%;left:60%;"></div>
+
+<div class="container">
+    <h1>Chef<span>Call</span> Şef Kayıt</h1>
+
+    <form id="signupForm">
+
+        <div class="input-group">
+            <input type="text" placeholder=" " id="fullname" required>
+            <label for="fullname">Ad Soyad</label>
+        </div>
+
+        <div class="input-group">
+            <input type="email" placeholder=" " id="email" required>
+            <label for="email">Email Adresiniz</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" placeholder=" " id="password" required>
+            <label for="password">Şifre</label>
+            <span class="toggle-password" id="togglePassword">Göster</span>
+        </div>
+
+        <div class="strength-bar">
+            <div class="strength-fill" id="strengthFill"></div>
+        </div>
+
+        <div class="input-group">
+            <input type="file" id="profilePic" accept="image/*" required>
+            <label for="profilePic">Profil Fotoğrafı</label>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" id="kvkk">
+            <label for="kvkk">KVKK kapsamında kişisel verilerimin işlenmesine onay veriyorum.</label>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" id="captcha">
+            <label for="captcha">Ben robot değilim</label>
+        </div>
+
+        <button type="submit">Kayıt Ol</button>
+
+        <!-- Sosyal login -->
+        <div class="social-login">
+            <button type="button" class="social-btn apple" onclick="socialLogin('apple')">
+                <svg viewBox="0 0 24 24"><path d="M19.366 13.612c-.014-2.543 2.077-3.762 2.17-3.817-1.185-1.735-3.025-1.974-3.67-1.999-1.555-.158-3.035.91-3.816.91-.786 0-2.002-.885-3.296-.861-1.698.025-3.27.987-4.134 2.503-1.768 3.072-.451 7.617 1.272 10.106.846 1.187 1.85 2.521 3.162 2.473 1.282-.046 1.767-.83 3.317-.83 1.548 0 2.003.83 3.317.805 1.42-.024 2.314-1.2 3.16-2.386 1.006-1.411 1.416-2.776 1.437-2.85-.031-.015-2.77-1.061-2.786-4.07zm-2.91-7.019c.682-.828 1.142-1.988 1.016-3.134-.982.039-2.172.656-2.874 1.482-.632.743-1.188 1.937-1.037 3.072 1.094.085 2.21-.556 2.895-1.42z"/></svg>
+            </button>
+            <button type="button" class="social-btn facebook" onclick="socialLogin('facebook')">
+                <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.326v21.348c0 .732.593 1.326 1.325 1.326h11.495v-9.294h-3.123v-3.622h3.123v-2.672c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.764v2.312h3.587l-.467 3.622h-3.12v9.294h6.116c.73 0 1.324-.594 1.324-1.326v-21.35c0-.732-.594-1.325-1.325-1.325z"/></svg>
+            </button>
+            <button type="button" class="social-btn linkedin" onclick="socialLogin('linkedin')">
+                <svg viewBox="0 0 24 24"><path d="M22.23 0h-20.46c-.977 0-1.77.793-1.77 1.77v20.46c0 .977.793 1.77 1.77 1.77h20.46c.977 0 1.77-.793 1.77-1.77v-20.46c0-.977-.793-1.77-1.77-1.77zm-13.538 20.452h-3.692v-10.96h3.692v10.96zm-1.846-12.53c-1.187 0-2.153-.968-2.153-2.153 0-1.187.966-2.153 2.153-2.153s2.153.966 2.153 2.153c0 1.185-.966 2.153-2.153 2.153zm13.384 12.53h-3.691v-5.556c0-1.325-.025-3.028-1.846-3.028-1.848 0-2.132 1.444-2.132 2.932v5.652h-3.692v-10.96h3.546v1.498h.05c.494-.938 1.699-1.923 3.497-1.923 3.744 0 4.436 2.463 4.436 5.664v5.721z"/></svg>
+            </button>
+        </div>
+
+        <div class="success-check" id="successCheck">✔ Kayıt Başarılı!</div>
+    </form>
+</div>
+
+<script>
+// Şifre göster/gizle
+const togglePassword = document.getElementById('togglePassword');
+const password = document.getElementById('password');
+const strengthFill = document.getElementById('strengthFill');
+
+togglePassword.addEventListener('click', ()=>{
+    if(password.type==="password"){ password.type="text"; togglePassword.innerText="Gizle"; } 
+    else { password.type="password"; togglePassword.innerText="Göster"; }
+});
+
+password.addEventListener('input', ()=>{
+    const val=password.value; let s=0;
+    if(val.length>=6) s+=1;
+    if(/[A-Z]/.test(val)) s+=1;
+    if(/[0-9]/.test(val)) s+=1;
+    if(/[^A-Za-z0-9]/.test(val)) s+=1;
+    strengthFill.style.width=(s*25)+'%';
+    if(s<=1) strengthFill.style.background='#ff0000';
+    else if(s==2) strengthFill.style.background='#ff7f00';
+    else if(s==3) strengthFill.style.background='#ffff00';
+    else strengthFill.style.background='#00ff00';
+});
+
+// Form submit
+const form = document.getElementById('signupForm');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!document.getElementById('kvkk').checked){ alert("KVKK onaylayın!"); return; }
+    if(!document.getElementById('captcha').checked){ alert("Robot olmadığınızı onaylayın!"); return; }
+
+    const btn = form.querySelector('button[type=submit]');
+    btn.innerText='Kayıt Yapılıyor...'; 
+    btn.disabled=true;
+    setTimeout(()=>{
+        btn.style.display='none'; 
+        document.getElementById('successCheck').style.display='block';
+    },1500);
+});
+
+// Sosyal login mantığı
+function socialLogin(provider){
+    alert(provider + " ile OAuth yönlendirmesi yapılacak (burada kendi OAuth URL'inizi ekleyin).");
+}
+</script>
+</body>
+</html>

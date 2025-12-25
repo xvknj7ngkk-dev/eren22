@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ChefCall Sıkça Sorulan Sorular</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ChefCall — SSS</title>
+<style>
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1.logo-center {
+    font-weight: 900;
+    font-size: 56px;
+    text-align: center;
+    margin: 80px 0 40px;
+    color: #fff;
+  }
+  h1.logo-center span {
+    color: #e50914;
+  }
+  header{
+    position:fixed; top:0; width:100%; padding:22px 90px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(0,0,0,.55); backdrop-filter:blur(22px);
+    border-bottom:1px solid rgba(255,255,255,.05); z-index:999;
+}
+.logo{font-size:22px;font-weight:700;}
+.logo span{color:var(--red);}
+nav a{margin:0 18px; font-size:14px; color:var(--gray); text-decoration:none; position:relative;}
+nav a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--red); transition:.3s;}
+nav a:hover{color:white;}
+nav a:hover::after{width:100%;}
+.header-actions button{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12);
+    color:white; padding:10px 20px; border-radius:40px; margin-left:10px; cursor:pointer; transition:.3s;
+}
+.header-actions button:hover{border-color:var(--red); box-shadow:0 0 0 6px rgba(229,9,20,.12);}
+
+nav.menu-left {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto 120px;
+    padding: 0 20px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #222;
+    margin-bottom: 10px;
+  }
+
+  .faq-question {
+    font-weight: 600;
+    font-size: 18px;
+    padding: 16px 20px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .faq-question:hover {
+    background: rgba(229,9,20,0.1);
+  }
+
+  .faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item.active .faq-question::after {
+    content: '-';
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 20px;
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 12px 20px 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a;
+    color: #ccc;
+    padding: 60px 20px 40px;
+    font-size: 15px;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+  }
+  .footer-column {
+    flex: 1 1 220px;
+    min-width: 220px;
+  }
+
+  .footer-column h3 {
+    color: #e50914;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .footer-column p, 
+  .footer-column li,
+  .footer-column address {
+    color: #bbb;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-column ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-column ul li a:hover {
+    color: #e50914;
+  }
+
+  footer address {
+    font-style: normal;
+  }
+
+  .footer-bottom {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  @media(max-width:900px) {
+    .footer-container {
+      flex-direction: column;
+      gap: 30px;
+    }
+  }
+  a, a:hover, a:focus, a:active {
+    text-decoration: none;
+    color: inherit; /* Rengi korur */
+</style>
+</head>
+<body>
+
+<a href="eren.html" style="text text-decoration: none;"><h1 class="logo-center">Chef<span>Call</span></h1></a>
+
+<div class="faq-container">
+  <div class="faq-item">
+    <div class="faq-question">ChefCall nedir?</div>
+    <div class="faq-answer">
+      ChefCall, profesyonel şeflerin evinize gelerek size özel menüler hazırladığı yenilikçi bir platformdur.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Rezervasyon nasıl yapılır?</div>
+    <div class="faq-answer">
+      Şef Kapında uygulaması üzerinden şefi seçip tarih ve saati belirleyerek hızlıca rezervasyon yapabilirsiniz.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Hangi şehirlerde hizmet veriyorsunuz?</div>
+    <div class="faq-answer">
+      Şu anda İstanbul başta olmak üzere büyük şehirlerde hizmet sunmaktayız, yakında diğer şehirler de eklenecektir.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Özel etkinlikler için hizmet var mı?</div>
+    <div class="faq-answer">
+      Doğum günü, düğün ve kurumsal etkinlikler için özel şeflerimizle hizmet alabilirsiniz.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Şef Kapında</h3>
+      <p>Profesyonel şeflerin evinize gelip size özel menüler hazırladığı, yemek deneyiminizi özelleştiren yenilikçi platform.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Hızlı Bağlantılar</h3>
+      <ul>
+        <li><a href="#">Nasıl Çalışır</a></li>
+        <li><a href="#">Menüler</a></li>
+        <li><a href="#">Şeflerimiz</a></li>
+        <li><a href="#">Şef Ol</a></li>
+        <li><a href="#">Sık Sorulan Sorular</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Hakkımızda</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Yasal</h3>
+      <ul>
+        <li><a href="#">Kullanım Koşulları</a></li>
+        <li><a href="#">Yasal Bilgilendirme</a></li>
+        <li><a href="#">Çerez Politikası</a></li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+        <li><a href="#">KVKK Aydınlatma Metni</a></li>
+        <li><a href="#">Şef Hizmet Sözleşmesi</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>İletişim</h3>
+      <address>
+        İstanbul, Türkiye<br />
+        +90 (555) 123 45 67<br />
+        <a href="mailto:info@sefkapinda.com" style="color:#bbb; text-decoration:none;">info@sefkapinda.com</a><br />
+        <a href="https://www.sefkapinda.com" target="_blank" rel="noopener" style="color:#bbb; text-decoration:none;">www.sefkapinda.com</a>
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 ŞefKapında. Tüm hakları saklıdır.
+  </div>
+</footer>
+
+<script>
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(item => {
+    const question = item.querySelector(".faq-question");
+    question.addEventListener("click", () => {
+      item.classList.toggle("active");
+    });
+  });
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

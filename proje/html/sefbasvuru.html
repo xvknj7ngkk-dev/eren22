@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChefCall - Şef Başvuru</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#000; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; overflow-x:hidden; position:relative; }
+
+/* Hareketli parçacıklar */
+.particle { position:absolute; border-radius:50%; background:rgba(255,0,0,0.2); animation: float 20s linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0);} 50% { transform: translateY(-250px) translateX(150px);} 100% { transform: translateY(0) translateX(0);} }
+
+/* Container */
+.container { background: rgba(30,30,30,0.95); padding:60px 50px; border-radius:20px; max-width:750px; width:95%; box-shadow:0 0 40px rgba(255,0,0,0.5); position:relative; z-index:1; overflow:hidden; animation: fadeInUp 1s ease forwards; }
+h1 { text-align:center; font-size:3rem; margin-bottom:20px; } h1 span { color:#ff0000; }
+
+/* Step Progress Bar */
+.progressbar { display:flex; justify-content:space-between; margin-bottom:40px; counter-reset: step; }
+.progressbar li { list-style:none; width:33%; text-align:center; position: relative; color: #ccc; font-weight:500; }
+.progressbar li::before { content:counter(step); counter-increment:step; width:30px; height:30px; line-height:30px; border:2px solid #444; display:block; text-align:center; margin:0 auto 10px auto; border-radius:50%; background:#111; transition:0.3s; }
+.progressbar li::after { content:''; position:absolute; width:100%; height:2px; background:#444; top:15px; left:-50%; z-index:-1; transition:0.3s; }
+.progressbar li:first-child::after { content:none; }
+.progressbar li.active { color:#fff; }
+.progressbar li.active::before { border-color:#ff0000; background:#ff0000; color:#fff; }
+.progressbar li.active + li::after { background:#ff0000; }
+
+/* Multi-step form */
+.step { display:none; flex-direction:column; gap:25px; animation: fadeStep 0.5s ease; }
+.step.active { display:flex; }
+@keyframes fadeInUp { 0% {opacity:0; transform:translateY(20px);} 100% {opacity:1; transform:translateY(0);} }
+@keyframes fadeStep { 0% {opacity:0; transform:translateX(50px);} 100% {opacity:1; transform:translateX(0);} }
+
+/* Input ve textarea */
+input, textarea { background:#111; border:2px solid #444; padding:18px; border-radius:12px; color:#fff; font-size:1rem; transition:0.3s; }
+input:focus, textarea:focus { border-color:#ff0000; box-shadow:0 0 15px #ff0000; outline:none; }
+textarea { resize: vertical; min-height:120px; }
+
+/* PDF Alanları */
+.file-input { position:relative; border:2px dashed #444; border-radius:15px; padding:40px; text-align:center; cursor:pointer; transition:0.3s; background:#111; }
+.file-input:hover { border-color:#ff0000; box-shadow:0 0 20px #ff0000; }
+.file-input input[type=file] { position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.file-input p { font-size:1.1rem; color:#ccc; margin-top:10px; font-style:italic; }
+.file-name { font-size:0.9rem; color:#ccc; margin-top:5px; font-style:italic; }
+
+/* Button */
+button { background:#ff0000; color:#fff; padding:18px; border:none; border-radius:12px; font-size:1.2rem; cursor:pointer; transition:0.3s; }
+button:hover { background:#fff; color:#ff0000; transform:scale(1.05); }
+.nav-buttons { display:flex; justify-content:space-between; margin-top:20px; }
+
+/* Onay ve captcha */
+.confirmation { background:#111; padding:20px; border-radius:12px; display:flex; flex-direction:column; gap:15px; }
+.confirmation p span { color:#ff0000; }
+.captcha { display:flex; align-items:center; gap:10px; margin-top:10px; }
+.captcha input { width:auto; }
+.onay  {
+color: red;
+}
+</style>
+</head>
+<body>
+
+<!-- Parçacıklar -->
+<div class="particle" style="width:15px;height:15px;top:5%;left:20%;"></div>
+<div class="particle" style="width:25px;height:25px;top:50%;left:70%;"></div>
+<div class="particle" style="width:20px;height:20px;top:80%;left:40%;"></div>
+<div class="particle" style="width:30px;height:30px;top:30%;left:60%;"></div>
+
+<div class="container">
+    <h1>Chef<span>Call</span> Başvuru</h1>
+
+    <!-- Progress Bar -->
+    <ul class="progressbar">
+        <li class="active">Bilgiler</li>
+        <li>PDF Yükle</li>
+        <li>Onay</li>
+    </ul>
+
+    <form id="multiStepForm">
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+            <input type="text" placeholder="Adınız Soyadınız" id="name" required>
+            <input type="email" placeholder="Email Adresiniz" id="email" required>
+            <input type="tel" placeholder="Telefon Numaranız" id="phone" required>
+            <textarea placeholder="Deneyimleriniz ve Yetkinlikleriniz" id="experience" required></textarea>
+            <div class="nav-buttons">
+                <div></div>
+                <button type="button" id="next1">İleri →</button>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+            <div class="file-input">
+                <p>Sertifika PDF Seç veya Sürükle-Bırak</p>
+                <input type="file" accept=".pdf" id="certificate" required>
+                <div class="file-name" id="certificateName"></div>
+            </div>
+            <div class="file-input">
+                <p>Üniversite Diploma PDF Seç veya Sürükle-Bırak</p>
+                <input type="file" accept=".pdf" id="diploma" required>
+                <div class="file-name" id="diplomaName"></div>
+            </div>
+            <div class="file-input">
+                <p>Sicil Kaydı PDF Seç veya Sürükle-Bırak</p>
+                <input type="file" accept=".pdf" id="record" required>
+                <div class="file-name" id="recordName"></div>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" id="prev2">← Geri</button>
+                <button type="button" id="next2">İleri →</button>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+            <div class="confirmation">
+                <p>Ad Soyad: <span id="confirmName"></span></p>
+                <p>Email: <span id="confirmEmail"></span></p>
+                <p>Telefon: <span id="confirmPhone"></span></p>
+                <p>Deneyim: <span id="confirmExperience"></span></p>
+                <p>Sertifika: <span id="confirmCertificate"></span></p>
+                <p>Diploma: <span id="confirmDiploma"></span></p>
+                <p>Sicil Kaydı: <span id="confirmRecord"></span></p>
+
+                <!-- Basit Captcha -->
+                <div class="captcha">
+                    <input type="checkbox" id="captcha" required>
+                    <label for="captcha">KVKK kapsamında kişisel verilerimin işlenmesine <span class="onay">onay veriyorum.</span></label>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" id="prev3">← Geri</button>
+                <button type="submit">Başvuruyu Gönder</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// PDF alanları dosya adı gösterimi
+['certificate','diploma','record'].forEach(id=>{
+    document.getElementById(id).addEventListener('change', function(){
+        document.getElementById(id+'Name').innerText = this.files[0]?.name || '';
+    });
+});
+
+// Multi-step form + progress bar
+const steps = [document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3')];
+const progressItems = document.querySelectorAll('.progressbar li');
+
+function showStep(index){
+    steps.forEach((s,i)=>s.classList.remove('active'));
+    steps[index].classList.add('active');
+    progressItems.forEach((p,i)=>{
+        if(i <= index) p.classList.add('active');
+        else p.classList.remove('active');
+    });
+}
+
+// Step navigation
+document.getElementById('next1').addEventListener('click', ()=>showStep(1));
+document.getElementById('prev2').addEventListener('click', ()=>showStep(0));
+document.getElementById('next2').addEventListener('click', ()=>{
+    // Onay sayfası doldur
+    document.getElementById('confirmName').innerText = document.getElementById('name').value;
+    document.getElementById('confirmEmail').innerText = document.getElementById('email').value;
+    document.getElementById('confirmPhone').innerText = document.getElementById('phone').value;
+    document.getElementById('confirmExperience').innerText = document.getElementById('experience').value;
+    document.getElementById('confirmCertificate').innerText = document.getElementById('certificate').files[0]?.name || '';
+    document.getElementById('confirmDiploma').innerText = document.getElementById('diploma').files[0]?.name || '';
+    document.getElementById('confirmRecord').innerText = document.getElementById('record').files[0]?.name || '';
+    showStep(2);
+});
+document.getElementById('prev3').addEventListener('click', ()=>showStep(1));
+
+// Form submit
+document.getElementById('multiStepForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = steps[2].querySelector('button[type=submit]');
+    if(!document.getElementById('captcha').checked){
+        alert("Lütfen captcha'yı işaretleyin!");
+        return;
+    }
+    btn.innerText = 'Gönderiliyor...';
+    btn.disabled = true;
+    setTimeout(()=>{
+        btn.innerText = 'Başvuru Alındı ✅';
+        btn.style.background='#00ff00';
+    },2000);
+});
+</script>
+
+</body>
+</html>

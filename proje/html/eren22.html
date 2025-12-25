@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chefcall — Blog</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+header{
+    position:fixed; top:0; width:100%; padding:22px 90px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(0,0,0,.55); backdrop-filter:blur(22px);
+    border-bottom:1px solid rgba(255,255,255,.05); z-index:999;
+}
+.logo{font-size:22px;font-weight:700;}
+.logo span{color:var(--red);}
+nav a{margin:0 18px; font-size:14px; color:var(--gray); text-decoration:none; position:relative;}
+nav a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--red); transition:.3s;}
+nav a:hover{color:white;}
+nav a:hover::after{width:100%;}
+.header-actions button{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12);
+    color:white; padding:10px 20px; border-radius:40px; margin-left:10px; cursor:pointer; transition:.3s;
+}
+.header-actions button:hover{border-color:var(--red); box-shadow:0 0 0 6px rgba(229,9,20,.12);}
+
+nav.menu-left {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+nav.menu-left a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 400; /* daha ince */
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s;
+}
+nav.menu-left a:hover {
+    color: #fff;
+}
+nav.menu-left a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #e50914;
+    transition: 0.3s;
+}
+nav.menu-left a:hover::after { width: 100%; }
+
+/* BUTONLAR SAĞ */
+nav.buttons-right {
+    display: flex;
+    gap: 15px;
+}
+nav.buttons-right button {
+    background: #111;
+    color: #fff;
+    border: 2px solid #e50914;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+nav.buttons-right button::before,
+nav.buttons-right button::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: transparent;
+    transition: 0.3s;
+}
+nav.buttons-right button::before { left: 0; }
+nav.buttons-right button::after { right: 0; }
+nav.buttons-right button:hover::before,
+nav.buttons-right button:hover::after { background: #e50914; }
+nav.buttons-right button:hover { transform: scale(1.05); }
+
+/* BLOG TANITIM */
+h1.logo-center {
+    text-align: center;
+    font-size: 56px;
+    font-weight: 900;
+    margin: 120px 0 20px;
+}
+h1.logo-center span { color: #e50914; }
+
+.blog-intro {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.blog-intro p {
+    color: #ccc;
+    font-size: 18px;
+    max-width: 700px;
+    margin: 10px auto 0;
+}
+
+/* İSTATİSTİKLER */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+.stat { text-align: center; }
+.stat span {
+    display: block;
+    font-size: 42px;
+    font-weight: 700;
+    color: #e50914;
+    margin-bottom: 8px;
+}
+.stat p { color: #ccc; font-size: 14px; }
+
+/* MAKALER */
+.articles {
+    max-width: 900px;
+    margin: 0 auto 120px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.article {
+    padding: 20px;
+    border-left: 4px solid #e50914;
+    background: rgba(255,255,255,0.03);
+    transition: all 0.3s ease;
+}
+.article:hover {
+    background: rgba(229,9,20,0.05);
+    box-shadow: 0 8px 20px rgba(229,9,20,0.3);
+}
+.article-category { color: #e50914; font-weight: 600; margin-bottom: 5px; }
+.article-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+.article-desc { color: #ccc; margin-bottom: 10px; }
+.article-meta { font-size: 13px; color: #999; }
+
+/* FOOTER */
+footer {
+    background: #0a0a0a;
+    color: #ccc;
+    padding: 60px 20px 40px;
+    font-size: 15px;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+}
+.footer-column {
+    flex: 1 1 220px;
+    min-width: 220px;
+}
+.footer-column h3 {
+    color: #e50914;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.footer-column p, 
+.footer-column li,
+.footer-column address { color: #bbb; line-height: 1.6; font-weight: 400; }
+.footer-column ul { list-style: none; padding-left: 0; }
+.footer-column ul li { margin-bottom: 10px; }
+.footer-column ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.footer-column ul li a:hover { color: #e50914; }
+footer address { font-style: normal; }
+.footer-bottom {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #555;
+}
+
+@media(max-width:900px) {
+    .stats { flex-direction: column; gap: 20px; }
+    .footer-container { flex-direction: column; gap: 30px; }
+    nav.menu-left { flex-direction: column; gap: 15px; }
+    nav.buttons-right { flex-direction: column; gap: 15px; margin-top: 10px; }
+    header { flex-direction: column; padding: 15px; }
+}
+a, a:hover, a:focus, a:active {
+    text-decoration: none;
+    color: inherit; /* Rengi korur */
+</style>
+</head>
+<body>
+
+
+
+
+<a href="eren.html"><h1 class="logo-center">Chef<span>call</span></h1></a>
+
+<div class="blog-intro" id="blog">
+  <p>Blog — Yemek, şeflik ve organizasyon üzerine en güncel yazılar burada.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><span>6</span><p>Makale</p></div>
+  <div class="stat"><span>6</span><p>Kategori</p></div>
+  <div class="stat"><span>6</span><p>Yazar</p></div>
+</div>
+
+<div class="articles">
+  <div class="article">
+    <div class="article-category">İtalyan Mutfağı</div>
+    <div class="article-title">Ev Davetlerinde İtalyan Mutfağı: 5 Klasik Tarif</div>
+    <div class="article-desc">Ev davetlerinizde konuklarınızı etkileyecek İtalyan mutfağının klasik tariflerini ve hazırlama ipuçlarını keşfedin.</div>
+    <div class="article-meta">Ayşe Demir — Baş Şef — 10.05.2025 — 6 dk okuma</div>
+  </div>
+  <div class="article">
+    <div class="article-category">Mutfak Teknikleri</div>
+    <div class="article-title">Profesyonel Şeflerin Sırrı: Mutfakta Zaman Yönetimi</div>
+    <div class="article-desc">Profesyonel şeflerin çoklu yemekleri nasıl kusursuz bir şekilde zamanlayabildiğini ve bu becerileri evinizde nasıl uygulayabileceğinizi öğrenin.</div>
+    <div class="article-meta">Mehmet Yılmaz — 7 dk okuma</div>
+  </div>
+  <div class="article">
+    <div class="article-category">Beslenme</div>
+    <div class="article-title">Mevsimsel Malzemelerle Sağlıklı Beslenme: Yaz Ayları</div>
+    <div class="article-desc">Yaz aylarının taze ve besleyici malzemeleriyle hazırlayabileceğiniz sağlıklı tarifler ve beslenme önerileri.</div>
+    <div class="article-meta">Zeynep Aksoy — 5 dk okuma</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Chefcall</h3>
+      <p>Profesyonel şeflerin evinize gelip size özel menüler hazırladığı, yemek deneyiminizi özelleştiren yenilikçi platform.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Hızlı Bağlantılar</h3>
+      <ul>
+        <li><a href="#">Nasıl Çalışır</a></li>
+        <li><a href="#">Menüler</a></li>
+        <li><a href="#">Şeflerimiz</a></li>
+        <li><a href="#">Şef Ol</a></li>
+        <li><a href="#">Sık Sorulan Sorular</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Hakkımızda</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Yasal</h3>
+      <ul>
+        <li><a href="#">Kullanım Koşulları</a></li>
+        <li><a href="#">Yasal Bilgilendirme</a></li>
+        <li><a href="#">Çerez Politikası</a></li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+        <li><a href="#">KVKK Aydınlatma Metni</a></li>
+        <li><a href="#">Şef Hizmet Sözleşmesi</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>İletişim</h3>
+      <address>
+        İstanbul, Türkiye<br />
+        +90 (555) 123 45 67<br />
+        <a href="mailto:info@sefkapinda.com" style="color:#bbb; text-decoration:none;">info@sefkapinda.com</a><br />
+        <a href="https://www.sefkapinda.com" target="_blank" rel="noopener" style="color:#bbb; text-decoration:none;">www.sefkapinda.com</a>
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Chefcall. Tüm hakları saklıdır.
+  </div>
+</footer>
+
+</body>
+</html>

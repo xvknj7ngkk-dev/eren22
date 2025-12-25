@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChefCall — Dijital Şef Çağırma </title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#000;
+    --bg-soft:#0b0b0b;
+    --glass:rgba(255,255,255,.06);
+    --red:#e50914;
+    --white:#fff;
+    --gray:#9a9a9a;
+}
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont;
+    background:var(--bg);
+    color:var(--white);
+}
+.bolum {
+  width: 100%;
+  height: 500px; /* Görünmesini istediğin kısım */
+  position: relative;
+  overflow: hidden; /* img taşmasın */
+  
+}
+
+.arkaplan-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* resim alanı doldursun ama oran bozulmasın */
+  z-index: 0; /* yazının altında */
+  filter: brightness(0.5); /* hafif karartma veya siyah ton için */
+   width: 100%;
+  height: 400px; /* ihtiyaca göre değiştir */
+  background: linear-gradient(to right, black, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, black),
+              url('resim.jpg') center/cover no-repeat;
+  filter: brightness(0.7); /* biraz karartma */
+  border-radius: 10px; /* opsiyonel, köşeleri yumuşatır */
+}
+
+.icerik {
+  position: relative;
+  z-index: 1; /* yazıyı resmin üstüne çıkar */
+  color: white; /* yazı görünür olsun */
+  padding: 20px;
+}
+
+/* HEADER */
+header{
+    position:fixed; top:0; width:100%; padding:22px 90px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(0,0,0,.55); backdrop-filter:blur(22px);
+    border-bottom:1px solid rgba(255,255,255,.05); z-index:999;
+}
+.logo{font-size:22px;font-weight:700;}
+.logo span{color:var(--red);}
+nav a{margin:0 18px; font-size:14px; color:var(--gray); text-decoration:none; position:relative;}
+nav a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--red); transition:.3s;}
+nav a:hover{color:white;}
+nav a:hover::after{width:100%;}
+.header-actions button{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12);
+    color:white; padding:10px 20px; border-radius:40px; margin-left:10px; cursor:pointer; transition:.3s;
+}
+.header-actions button:hover{border-color:var(--red); box-shadow:0 0 0 6px rgba(229,9,20,.12);}
+
+
+.hero{   min-height:100vh; padding:170px 90px 90px; display:grid; grid-template-columns:1.1fr .9fr; gap:80px;
+}
+
+
+.hero-left h1{
+    font-size:62px; line-height:1.05; margin-bottom:26px;
+}
+.hero-left h1 span{
+    background:linear-gradient(90deg,var(--red),#ff6a6a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.hero-left p{
+    font-size:19px; color:var(--gray); max-width:520px; margin-bottom:42px;
+}
+.hero-buttons button{
+    padding:18px 38px; border-radius:50px; font-size:16px; cursor:pointer; border:none; transition:.35s;
+}
+.hero-buttons button.primary{
+    background:linear-gradient(135deg,var(--red),#ff4d4d); color:white; box-shadow:0 30px 60px rgba(229,9,20,.45);
+}
+.hero-buttons button.secondary{
+    background:transparent; border:1px solid rgba(255,255,255,.25); color:white; margin-left:12px;
+}
+.hero-buttons button:hover{transform:translateY(-4px) scale(1.02);}
+
+
+.counters{
+    display:flex; gap:46px; margin-top:60px;
+}
+.counter{
+    text-align:center; position:relative; overflow:hidden;
+}
+.counter span{
+    font-size:42px; font-weight:700; color:var(--red);
+    display:block; position:relative; animation:counterUp 2s ease-out;
+}
+@keyframes counterUp{
+    0%{top:50px; opacity:0;}
+    100%{top:0; opacity:1;}
+}
+.counter p{font-size:14px; color:var(--gray); margin-top:6px;}
+
+.photo-section {
+  height: 500px;
+  background: url('foto.jpg') center/cover no-repeat;
+  position: relative;
+}
+
+.photo-section::after {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0));
+}
+
+.promo-banner{
+    margin-top:60px; width:100%; background:linear-gradient(90deg,#e50914,#ff4d4d);
+    text-align:center; color:white; font-size:20px; font-weight:600; padding:14px;
+    animation:scrollBanner 12s linear infinite;
+}
+@keyframes scrollBanner{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+
+.section{padding:140px 90px 90px;}
+.section-title{text-align:center; font-size:46px; margin-bottom:80px;}
+.section-title span{background:linear-gradient(90deg,var(--red),#ff6a6a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+
+.hero-premium{
+  text-align:center;
+  padding:100px 20px;
+  position:relative;
+  overflow:hidden;
+  background:#0b0b0b;
+  color:white;
+  z-index:0;
+}
+
+.hero-premium h1{ font-size:42px; font-weight:700; margin-bottom:15px; }
+.hero-premium p{ margin-bottom:40px; color:#aaa; }
+
+
+.hero-premium .search-box{
+  display:flex; gap:15px;
+  background:#111; padding:15px; border-radius:14px;
+  max-width:900px; margin:auto; align-items:center; z-index:1; position:relative;
+}
+.hero-premium .search-box .item{ flex:1; text-align:left; }
+.hero-premium .search-box span{ font-size:13px; color:#999; }
+.hero-premium .search-box small{ display:block; font-size:15px; margin-top:4px; }
+.hero-premium .search-btn{
+  background:#e50914; border:none; color:#fff;
+  padding:14px 22px; border-radius:10px; cursor:pointer; font-weight:600;
+  transition:.3s;
+}
+.hero-premium .search-btn:hover{ background:#ff1c2a; }
+
+/* STATS */
+.stats{
+  margin-top:30px; display:flex; justify-content:center; gap:25px; color:#ccc; font-size:14px;
+}
+.stats span{ font-weight:700; margin:0 10px; }
+
+/* HOW IT WORKS */
+.how-it-works-premium{ text-align:center; padding:100px 20px; color:white; }
+.how-it-works-premium h2{ font-size:32px; margin-bottom:30px; }
+
+/* TABS */
+.tabs{ display:inline-flex; background:#111; border-radius:30px; padding:6px; margin-bottom:50px; }
+.tabs button{
+  background:transparent; border:none; color:#aaa; padding:10px 22px;
+  border-radius:20px; cursor:pointer; transition:.3s;
+}
+.tabs .active{ background:#e50914; color:#fff; }
+
+/* STEPS */
+.steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:40px; max-width:1000px; margin:auto; }
+.step{ opacity:0.5; transition:.4s; cursor:pointer; }
+.step.active{ opacity:1; transform:scale(1.05); }
+.step:hover{ opacity:1; transform:scale(1.08); }
+.icon{ font-size:40px; margin-bottom:15px; }
+.step h3{ margin-bottom:10px; }
+.step p{ color:#aaa; font-size:14px; }
+
+/* DETAIL BUTTON */
+.detail-btn{
+  margin-top:60px; background:#e50914; border:none; color:#fff;
+  padding:14px 26px; border-radius:10px; cursor:pointer; font-weight:600; transition:.3s;
+}
+.detail-btn:hover{ background:#ff1c2a; }
+
+/* SELECT BOX & INPUT */
+.search-box select, .search-box input[type="date"]{
+  width:100%;
+  padding:8px 10px;
+  border-radius:8px;
+  border:none;
+  background:#222;
+  color:#fff;
+  font-size:14px;
+  margin-top:4px;
+  cursor:pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.search-box select option{
+  background:#111; color:#fff;
+}
+.search-box input[type="date"]{
+  background:#222; color:#fff;
+}
+.search-box select:focus, .search-box input:focus{
+  outline:none;
+  border:1px solid #e50914;
+}
+
+
+/* RESPONSIVE */
+@media(max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .steps{ grid-template-columns:1fr; } }
+
+/* GRID */
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:30px;}
+
+.cards{
+  display: flex;
+  gap: 20px;
+}
+
+/* CARD */
+.menus{
+  padding:120px 80px;
+}
+
+.section-title{
+  text-align:center;
+  font-size:38px;
+  margin-bottom:70px;
+  color:white;
+}
+
+.menu-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+
+.menu-card{
+  background:#0d0d0d;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  transition:.4s;
+}
+
+.menu-card:hover{
+  transform:translateY(-15px);
+  box-shadow:0 30px 60px rgba(196,22,28,.4);
+}
+
+.menu-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.menu-content{
+  padding:25px;
+}
+
+.menu-content h3{
+  color:white;
+  margin-bottom:8px;
+}
+
+.stars{
+  color:gold;
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.stars span{
+  color:white;
+  font-size:13px;
+  margin-left:6px;
+  opacity:.8;
+}
+
+.menu-detail{
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:18px;
+}
+
+.prices{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.old-price{
+  font-size:14px;
+  color:#aaa;
+  text-decoration:line-through;
+}
+
+.new-price{
+  font-size:20px;
+  font-weight:700;
+  color:#c4161c;
+}
+
+.menu-btn{
+  width:100%;
+  padding:13px;
+  border:none;
+  background:#c4161c;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:10px;
+  transition:.3s;
+}
+
+.menu-btn:hover{
+  background:#ff1f2d;
+  transform:scale(1.03);
+}
+.chefs{
+  padding:120px 80px;
+}
+
+.chef-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+
+.chef-card{
+  background:#0d0d0d;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  transition:.4s;
+}
+
+.chef-card:hover{
+  transform:translateY(-15px);
+  box-shadow:0 30px 60px rgba(196,22,28,.4);
+}
+
+.chef-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.chef-content{
+  padding:25px;
+}
+
+.chef-content h3{
+  color:white;
+  margin-bottom:4px;
+}
+
+.chef-specialty{
+  display:block;
+  font-size:14px;
+  color:#c4161c;
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+.chef-comment{
+  font-size:14px;
+  opacity:.85;
+  margin:15px 0 20px;
+  font-style:italic;
+}
+
+.chef-btn{
+  width:100%;
+  padding:13px;
+  border:none;
+  background:#c4161c;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:10px;
+  transition:.3s;
+}
+
+.chef-btn:hover{
+  background:#ff1f2d;
+  transform:scale(1.03);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .chef-cards{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px){
+  .chef-cards{
+    grid-template-columns:1fr;
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .menu-cards{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px){
+  .menu-cards{
+    grid-template-columns:1fr;
+  }
+}
+.testimonials{
+  padding:100px 80px;
+  background:#0d0d0d;
+}
+
+.testimonials .section-title{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:60px;
+  color:white;
+}
+
+.testimonial-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+
+.testimonial-card{
+  background:#1a1a1a;
+  border-radius:20px;
+  overflow:hidden;
+  padding:25px;
+  box-shadow:0 15px 35px rgba(0,0,0,.5);
+  transition:.4s;
+}
+
+.testimonial-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 25px 50px rgba(196,22,28,.4);
+}
+
+.testimonial-card img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
+  border:3px solid #c4161c;
+}
+
+.testimonial-content h3{
+  color:white;
+  margin-bottom:6px;
+  font-size:18px;
+}
+
+.testimonial-content .stars{
+  color:gold;
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.testimonial-content .stars span{
+  color:white;
+  font-size:13px;
+  margin-left:6px;
+  opacity:.8;
+}
+
+.testimonial-content p{
+  font-size:14px;
+  opacity:.85;
+  line-height:1.5;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .testimonial-cards{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px){
+  .testimonial-cards{
+    grid-template-columns:1fr;
+  }
+}
+.testimonials-slider{
+  padding:100px 60px;
+  background:#0d0d0d;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.testimonials-slider .section-title{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+.slider-wrapper{
+  display:flex;
+  width:600%;
+  animation: slide 30s linear infinite;
+}
+
+.testimonial-slide{
+  flex:0 0 16.6666%;
+  box-sizing:border-box;
+  padding:0 15px;
+  text-align:center;
+}
+
+.testimonial-slide img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  margin-bottom:15px;
+  border:3px solid #c4161c;
+  object-fit:cover;
+}
+
+.testimonial-slide h3{
+  margin-bottom:8px;
+  font-size:18px;
+}
+
+.testimonial-slide .stars{
+  color:gold;
+  font-size:16px;
+  margin-bottom:12px;
+  display:inline-block;
+  animation: starsAnim 1s ease infinite alternate;
+}
+
+.testimonial-slide p{
+  font-size:14px;
+  opacity:.85;
+  line-height:1.5;
+}
+
+/* SLIDER ANİMASYONU */
+@keyframes slide{
+  0%{ transform: translateX(0); }
+  16.666%{ transform: translateX(-16.666%); }
+  33.332%{ transform: translateX(-33.332%); }
+  50%{ transform: translateX(-50%); }
+  66.666%{ transform: translateX(-66.666%); }
+  83.332%{ transform: translateX(-83.332%); }
+  100%{ transform: translateX(0); }
+}
+
+/* YILDIZ PARLAMA ANİMASYONU */
+@keyframes starsAnim{
+  0%{ text-shadow: 0 0 3px gold; }
+  50%{ text-shadow: 0 0 10px gold, 0 0 20px gold; }
+  100%{ text-shadow: 0 0 3px gold; }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .slider-wrapper{
+    animation: slide 36s linear infinite;
+  }
+  .testimonial-slide{
+    flex:0 0 33.333%;
+  }
+}
+
+@media(max-width:600px){
+  .testimonial-slide{
+    flex:0 0 100%;
+  }
+}
+
+
+/* FOOTER */
+/* FOOTER */
+  footer {
+    background: #0a0a0a;
+    color: #ccc;
+    padding: 60px 20px 40px;
+    font-size: 15px;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+  }
+  .footer-column {
+    flex: 1 1 220px;
+    min-width: 220px;
+  }
+
+  .footer-column h3 {
+    color: #e50914;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .footer-column p, 
+  .footer-column li,
+  .footer-column address {
+    color: #bbb;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-column ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-column ul li a:hover {
+    color: #e50914;
+  }
+
+  footer address {
+    font-style: normal;
+  }
+
+  .footer-bottom {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* RESPONSİVE */
+  @media(max-width:900px) {
+    .footer-container {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .tabs-menu {
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+  }
+
+/* RESPONSIVE */
+@media(max-width:1200px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+a, a:hover, a:focus, a:active {
+    text-decoration: none;
+    color: inherit; /* Rengi korur */
+
+
+
+</style>
+</head>
+
+<body>
+  
+  
+<header>
+  <a href="eren.html"><div class="logo">Chef<span>Call</span></div></a>  
+    <nav>
+        <a href="blog.html">Hakkımızda</a>
+        <a href="eren22.html">Blog</a>
+        <a href="sss.html">SSS</a>
+        <a href="menulerimiz.html">Menüler</a>
+        <a href="sef.html">Şeflerimiz</a>
+    </nav>
+    <div class="header-actions">
+        
+      <a href="login.html">  <button>Giriş</button></a>
+       <a href="kayıt ol.html"> <button>Kayıt</button></a>
+      <a href="sefbasvuru.html">  <button>Şef Başvurusu</button></a>
+      <a href="profil.html">  <button>👤</button></a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1> <span>Türkiye'nin</span><br>İlk Dijital Şef Kiralama Platformu</h1>
+        <p>Evinde restoran konforu, profesyonel şeflerle.</p>
+
+
+        <div class="hero-buttons">
+          <a href="sef.html">  <button class="primary">Randevu Oluştur</button> </a>
+           <a href="sefbasvuru.html"> <button class="secondary">Başvuru Yap</button></a>
+        </div>
+
+        <div class="counters">
+            <div class="counter"><span id="c1">0</span>+<p>Mutlu Müşteri</p></div>
+            <div class="counter"><span id="c2">0</span>+<p>Güvenilir Teslim</p></div>
+            <div class="counter"><span id="c3">0</span>+<p>Rezervasyonlar</p></div>
+        </div>
+    </div>
+<div class="bolum">
+  <img src="https://media.istockphoto.com/id/1333900248/tr/foto%C4%9Fraf/man-cooking-meat-steak-raw-filet-mignon-steak-covered-bacon-medallions-steaks-banner-menu.jpg?s=612x612&w=0&k=20&c=5IGEm-ub0i7iQmf9z93lyqzCVjA5s1NsqttOjrjaEvU=" class="arkaplan-img" alt="Arkaplan">
+  <div class="icerik">
+    </div>
+</section>
+
+<section class="hero-premium">
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+<section class="hero-premium">
+  <h1>Özel Şefinizi Bulun</h1>
+  <p>Sadece birkaç tıkla size en uygun profesyonel şefi evinize getirin</p>
+
+  <div class="search-box">
+    <div class="item">
+      📍 <span>Konum</span>
+      <select>
+        <option>Ankara</option>
+        <option>İstanbul</option>
+        <option>İzmir</option>
+        <option>Bursa</option>
+                <option>Gümüşhane</option>
+      </select>
+    </div>
+
+    <div class="item">
+      👥 <span>Misafir</span>
+      <select>
+        <option>1-2 Kişi</option>
+        <option>3-5 Kişi</option>
+        <option>6-10 Kişi</option>
+        <option>10+ Kişi</option>
+      </select>
+    </div>
+
+    <div class="item">
+      📅 <span>Tarih</span>
+      <input type="date" />
+    </div>
+
+    <div class="item">
+      🍽 <span>Menü</span>
+      <select>
+        <option>Fransız</option>
+        <option>İtalyan</option>
+        <option>Türk</option>
+        <option>Asya</option>
+      </select>
+    </div>
+
+ <a href="seflerimiz.html">   <button class="search-btn">Şef Ara →</button></a>
+  </div>
+
+  <div class="stats">
+    <span data-target="400">0</span>+ Profesyonel Şef
+    <span data-target="5000">0</span>+ Mutlu Müşteri
+    <span data-target="30">0</span>+ Şehirde Hizmet
+  </div>
+</section>
+
+
+  
+
+   
+  </div>
+</div>
+
+<section class="how-it-works-premium">
+  <h2>ChefCall Nasıl Çalışır?</h2>
+
+  <div class="tabs">
+    <button class="active" data-tab="customer">Müşteriyim</button>
+    <button data-tab="chef">Şefim</button>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="icon">👨‍🍳</div>
+      <h3>Şef Seçimi</h3>
+      <p>İhtiyacınıza ve zevkinize uygun şefi seçin</p>
+    </div>
+
+    <div class="step active">
+      <div class="icon">📋</div>
+      <h3>Menü Belirleme</h3>
+      <p>Şefinizle birlikte özel menünüzü oluşturun</p>
+    </div>
+
+    <div class="step">
+      <div class="icon">📆</div>
+      <h3>Tarih Seçimi</h3>
+      <p>Size uygun tarih ve saati belirleyin</p>
+    </div>
+
+    <div class="step">
+      <div class="icon">✅</div>
+      <h3>Yemek Deneyimi</h3>
+      <p>Şefiniz evinizde özel yemek deneyimi sunar</p>
+    </div>
+  </div>
+
+  <button class="detail-btn">Detaylı Bilgi →</button>
+</section>
+
+
+<section class="section">
+    
+   <section class="menus">
+<h2 class="section-title"><span>Menülerimiz</span></h2>
+<h3></h3>
+
+  <div class="menu-cards">
+
+    <div class="menu-card">
+      <img src="https://wowturkey.com/dosyalar/image-jpg.11113/" alt="">
+      <div class="menu-content">
+        <h3>İtalyan Menüsü</h3>
+
+        <div class="stars">★★★★★ <span>4.9</span></div>
+
+        <p class="menu-detail">
+          El yapımı makarnalar, özel soslar ve şarap eşleşmeleri.
+        </p>
+
+        <div class="prices">
+          <span class="old-price">3000 TL</span>
+          <span class="new-price">2200 TL</span>
+        </div>
+
+        <button class="menu-btn">Menüyü İncele</button>
+      </div>
+    </div>
+
+    <!-- KOPYALA ÇOĞALT (9 TANE YAP) -->
+    <div class="menu-card">
+      <img src="https://static.ticimax.cloud/43437/uploads/urunresimleri/buyuk/striploin-steak-602cf3.jpg" alt="">
+      <div class="menu-content">
+        <h3>Steak Menüsü</h3>
+        <div class="stars">★★★★★ <span>4.8</span></div>
+        <p class="menu-detail">
+          Premium etler, özel pişirme teknikleri.
+        </p>
+        <div class="prices">
+          <span class="old-price">3000 TL</span>
+          <span class="new-price">2200 TL</span>
+        </div>
+        <button class="menu-btn">Menüyü İncele</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://bitkiselbesleniyorum.com/wp-content/uploads/2019/03/meksika_fasulyeli_makarna_web.jpg" alt="">
+      <div class="menu-content">
+        <h3>Vegan Menü</h3>
+        <div class="stars">★★★★★ <span>5.0</span></div>
+        <p class="menu-detail">
+          Sağlıklı, hafif ve gurme vegan lezzetler.
+        </p>
+        <div class="prices">
+          <span class="old-price">3000 TL</span>
+          <span class="new-price">2200 TL</span>
+        </div>
+        <button class="menu-btn">Menüyü İncele</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</section>
+<section class="section">
+
+   <section class="chefs">
+    <h2 class="section-title">Öne Çıkan <span>Şefler</span></h2>
+  <div class="chef-cards">
+    <div class="chef-card">
+      <img src="https://media.istockphoto.com/id/1136638047/tr/foto%C4%9Fraf/ben-bir-restoran-mutfakta-ayakta-iken-d%C3%B6vmeli-silah-%C3%A7apraz-ve-g%C3%BCl%C3%BCmseyen-tutan-apron.jpg?s=612x612&w=0&k=20&c=RqWePIhUT8ly2VnqY6qMjGP68A7WNTQR0ORhVN7zVXw=" alt="">
+      <div class="chef-content">
+        <h3>Mehmet Şef</h3>
+        <span class="chef-specialty">İtalyan Mutfağı</span>
+        <div class="stars">★★★★★ <span>4.9</span></div>
+        <p class="chef-comment">
+          “Sunum ve lezzet gerçekten mükemmeldi.”
+        </p>
+        <button class="chef-btn">Şefi İncele</button>
+      </div>
+    </div>
+    <div class="chef-card">
+      <img src="https://media.istockphoto.com/id/2030133420/tr/foto%C4%9Fraf/happy-black-cook-serving-a-meal-in-the-kitchen-in-restaurant-and-looking-at-camera.jpg?s=612x612&w=0&k=20&c=4hlSuaD_3EKGLcppmiaXBLJ4qpKJ1ajii0wgn-wt8QE=" alt="">
+      <div class="chef-content">
+        <h3>Elif Şef</h3>
+        <span class="chef-specialty">Dünya Mutfağı</span>
+    <div class="stars">★★★★★ <span>4.8</span></div>
+        <p class="chef-comment">
+          “Misafirlerimiz bayıldı, harika deneyim.”
+        </p>
+        <button class="chef-btn">Şefi İncele</button>
+      </div>
+    </div>  
+    <div class="chef-card">
+      <img src="https://media.istockphoto.com/id/1212690639/tr/foto%C4%9Fraf/ticari-mutfakta-kendine-g%C3%BCvenen-erkek-%C5%9Fef.jpg?s=612x612&w=0&k=20&c=21dRIO0SGgEf88r-6GOJThEaAhliHJc6gNyBO6WlqK8=" alt="">
+      <div class="chef-content">
+        <h3>Marco Şef</h3>
+        <span class="chef-specialty">Steak & Grill</span>
+        <div class="stars">★★★★★ <span>5.0</span></div>
+
+        <p class="chef-comment">
+          “Etler tam kararında, profesyonel.”
+        </p>
+
+        <button class="chef-btn">Şefi İncele</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</section>
+<section class="testimonials">
+  <h2 class="section-title">Müşteri Yorumları</h2>
+  
+  <div class="testimonial-cards">
+
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmet">
+      <div class="testimonial-content">
+        <h3>Ahmet Y.</h3>
+        <div class="stars">★★★★★ <span>5.0</span></div>
+        <p>
+          “ChefCall sayesinde evimde şef çağırmak harika bir deneyimdi. Yemekler muhteşemdi!”
+        </p>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elif">
+      <div class="testimonial-content">
+        <h3>Elif K.</h3>
+        <div class="stars">★★★★★ <span>4.9</span></div>
+        <p>
+          “Misafirlerimiz bayıldı, sunum ve lezzet profesyoneldi. Kesinlikle tekrar çağıracağım.”
+        </p>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Mehmet">
+      <div class="testimonial-content">
+        <h3>Mehmet S.</h3>
+        <div class="stars">★★★★★ <span>4.8</span></div>
+        <p>
+          “Harika bir deneyim, şef çok ilgiliydi ve yemekler çok lezzetliydi.”
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ <div class="footer-container">
+    <div class="footer-column">
+      <h3>Şef Kapında</h3>
+      <p>Profesyonel şeflerin evinize gelip size özel menüler hazırladığı, yemek deneyiminizi özelleştiren yenilikçi platform.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Hızlı Bağlantılar</h3>
+      <ul>
+        <li><a href="#">Nasıl Çalışır</a></li>
+        <li><a href="#">Menüler</a></li>
+        <li><a href="#">Şeflerimiz</a></li>
+        <li><a href="#">Şef Ol</a></li>
+        <li><a href="#">Sık Sorulan Sorular</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Hakkımızda</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Yasal</h3>
+      <ul>
+        <li><a href="#">Kullanım Koşulları</a></li>
+        <li><a href="#">Yasal Bilgilendirme</a></li>
+        <li><a href="#">Çerez Politikası</a></li>
+        <li><a href="#">Gizlilik Politikası</a></li>
+        <li><a href="#">KVKK Aydınlatma Metni</a></li>
+        <li><a href="#">Şef Hizmet Sözleşmesi</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>İletişim</h3>
+      <address>
+        İstanbul, Türkiye<br />
+        +90 (555) 123 45 67<br />
+        <a href="mailto:info@sefkapinda.com" style="color:#bbb; text-decoration:none;">info@sefkapinda.com</a><br />
+        <a href="https://www.sefkapinda.com" target="_blank" rel="noopener" style="color:#bbb; text-decoration:none;">www.sefkapinda.com</a>
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 ŞefKapında. Tüm hakları saklıdır.
+  </div>
+</footer>
+
+<script>
+function animate(id,target){
+    let el=document.getElementById(id);
+    let c=0,inc=target/70;
+    let i=setInterval(()=>{
+        c+=inc;
+        if(c>=target){el.innerText=target;clearInterval(i);}
+        else el.innerText=Math.floor(c);
+    },20);
+}
+window.onload=()=>{
+    animate("c1",5000);
+    animate("c2",200);
+    animate("c3",100);
+};
+
+/* CHEF ROTATOR */
+const chefs=[
+    {img:"https://picsum.photos/400/400?chef=1",name:"Mehmet Şef",desc:"Michelin deneyimli, evine özel menüler",rating:"⭐ 4.9",events:"🍴 120+ Event"},
+    {img:"https://picsum.photos/400/400?chef=2",name:"Ahmet Şef",desc:"Modern mutfak ustası, özel davetler",rating:"⭐ 4.8",events:"🍴 98+ Event"},
+    {img:"https://picsum.photos/400/400?chef=3",name:"Ayşe Şef",desc:"Tatlı ve pastacılık uzmanı",rating:"⭐ 4.9",events:"🍴 130+ Event"},
+    {img:"https://picsum.photos/400/400?chef=4",name:"Efe Şef",desc:"Gurme yemek deneyimiyle evinize",rating:"⭐ 4.7",events:"🍴 85+ Event"},
+    {img:"https://picsum.photos/400/400?chef=5",name:"Zeynep Şef",desc:"Sağlıklı ve şık menüler",rating:"⭐ 4.9",events:"🍴 110+ Event"}
+];
+let chefIndex=0;
+setInterval(()=>{
+    chefIndex=(chefIndex+1)%chefs.length;
+    const c=chefs[chefIndex];
+    const img=document.getElementById("chef-img");
+    const name=document.getElementById("chef-name");
+    const desc=document.getElementById("chef-desc");
+    const rating=document.getElementById("chef-rating");
+    const events=document.getElementById("chef-events");
+
+    img.style.opacity=0; name.style.opacity=0; desc.style.opacity=0; rating.style.opacity=0; events.style.opacity=0;
+
+    setTimeout(()=>{
+        img.src=c.img;
+        name.textContent=c.name;
+        desc.textContent=c.desc;
+        rating.textContent=c.rating;
+        events.textContent=c.events;
+
+        img.style.opacity=1; name.style.opacity=1; desc.style.opacity=1; rating.style.opacity=1; events.style.opacity=1;
+    },500);
+},5000);
+// STATS ARTIRMA
+const counters = document.querySelectorAll('.stats span');
+counters.forEach(counter=>{
+  const updateCount=()=>{
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 100;
+    if(count < target){
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount,20);
+    } else{
+      counter.innerText = target;
+    }
+  }
+  updateCount();
+});
+
+// TABS İŞLEVİ
+const tabs = document.querySelectorAll('.tabs button');
+const steps = document.querySelectorAll('.step');
+tabs.forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const tabType = tab.getAttribute('data-tab');
+    if(tabType==='customer'){
+      steps.forEach(s=>s.classList.remove('active'));
+      steps[1].classList.add('active'); // Menü Belirleme
+    } else{
+      steps.forEach(s=>s.classList.remove('active'));
+      steps[0].classList.add('active'); // Şef Seçimi
+    }
+  });
+});
+
+// STEP BUTONLAR TIKLANABİLİR
+steps.forEach(step=>{
+  step.addEventListener('click', ()=>{
+    steps.forEach(s=>s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+
+/* TEMA BUTTON */
+document.getElementById("themeBtn").addEventListener("click",()=>{
+    if(document.body.style.background==="#000"){
+        document.body.style.background="#fff";
+        document.body.style.color="#000";
+    }else{
+        document.body.style.background="#000";
+        document.body.style.color="#fff";
+    }
+});
+
+</script>
+
+</body>
+</html>

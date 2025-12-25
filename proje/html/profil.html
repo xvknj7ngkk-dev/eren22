@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChefCall | Profilim</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+body{background:black;color:black;min-height:100vh;display:flex;justify-content:center;align-items:center;overflow-x:hidden;}
+
+
+/* FULLSCREEN RIGHT PANEL */
+.wrapper{width:100vw;height:100vh;display:flex;overflow:hidden;}
+
+/* SOL PANEL */
+.profile-left{background:#0d0d0d;padding:25px;border-right:1px solid #1e1e1e;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:300px;}
+.profile-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #d10000;margin-bottom:15px;transition:.4s;cursor:pointer;}
+.profile-photo:hover{transform:scale(1.1);}
+.profile-left h2{color:#fff;font-size:22px;margin-bottom:5px;}
+.profile-left span{color:#777;font-size:14px;margin-bottom:15px;}
+.rating{margin:10px 0;display:flex;gap:5px;}
+.rating i{color:#444;font-style:normal;font-size:20px;cursor:pointer;transition:.3s;}
+.rating i.active{color:#d10000;}
+.stats{display:flex;justify-content:space-between;width:100%;margin-top:20px;}
+.stat{background:#111;padding:12px;border-radius:10px;width:30%;text-align:center;transition:.3s;}
+.stat:hover{background:#1a1a1a;}
+.stat h3{color:#d10000;font-size:18px;}
+.stat p{font-size:12px;color:#777;}
+
+/* SAĞ PANEL FULLSCREEN */
+.profile-right{flex:1;background:#0b0b0b;padding:40px;display:flex;flex-direction:column;overflow-y:auto;position:relative;}
+
+/* HEADERS */
+.profile-right h3,h4{color:#d10000;margin-bottom:20px;font-size:22px;}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:20px;}
+.form-group{display:flex;flex-direction:column;position:relative;}
+.form-group label{font-size:13px;color:#777;margin-bottom:6px;}
+.form-group input, .form-group textarea{background:#111;border:1px solid #222;color:#fff;padding:14px 16px;border-radius:10px;transition:.3s;}
+.form-group input:focus, .form-group textarea:focus{outline:none;border-color:#d10000;box-shadow:0 0 10px #d10000;}
+.full{grid-column:1/3;}
+.save-btn{background:#d10000;color:#fff;border:none;padding:16px;font-size:16px;border-radius:12px;font-weight:600;cursor:pointer;transition:.3s;}
+.save-btn:hover{background:#b80000;transform:scale(1.05);}
+
+/* PASSWORD TOGGLE */
+.toggle-pass{position:absolute;right:12px;top:37px;cursor:pointer;color:#777;transition:.3s;}
+.toggle-pass:hover{color:#d10000;}
+
+/* REZERVASYON TABLO */
+.table-wrapper{margin-top:25px;background:#111;border-radius:12px;padding:15px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #222;}
+th{color:#d10000;}
+td{color:#ccc;}
+
+/* KAZANÇ GRAFİĞİ */
+.chart-wrapper{margin-top:25px;background:#111;border-radius:12px;padding:20px;position:relative;}
+.bar{height:20px;background:#d10000;margin:8px 0;border-radius:6px;width:0;transition:.5s;position:relative;cursor:pointer;}
+.bar span{display:inline-block;color:#fff;margin-left:10px;opacity:0;transition:.3s;}
+.bar::after{content:attr(data-value) "%";position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:0;color:#fff;font-size:12px;transition:.3s;}
+.bar:hover::after{opacity:1;}
+
+/* BİLDİRİMLER */
+.notifications{margin-top:25px;background:#111;padding:15px;border-radius:12px;max-height:200px;overflow-y:auto;}
+.notifications p{font-size:13px;color:#ccc;margin-bottom:8px;transition:.3s;}
+.notifications p:hover{color:#d10000;}
+
+/* MOD SWITCH */
+.switch-wrapper{margin-top:20px;display:flex;align-items:center;gap:10px;}
+.switch-wrapper label{color:#777;}
+.switch{position:relative;display:inline-block;width:50px;height:24px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#444;transition:.4s;border-radius:34px;}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:white;transition:.4s;border-radius:50%;}
+input:checked + .slider{background:#d10000;}
+input:checked + .slider:before{transform:translateX(26px);}
+
+/* ANİMASYON */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.wrapper>*{animation:fadeIn 1s ease;}
+
+/* RESPONSIVE */
+@media(max-width:1000px){.wrapper{flex-direction:column;}}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+span{
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SOL PANEL -->
+  <div class="profile-left">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="profile-photo" id="pp">
+    <h2>Mehmet Şef</h2>
+    <span>İtalyan Mutfağı</span>
+
+    <div class="rating" id="stars">
+      <i>★</i><i>★</i><i>★</i><i>★</i><i>★</i>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><h3>128</h3><p>Rezervasyon</p></div>
+      <div class="stat"><h3>4.8</h3><p>Puan</p></div>
+      <div class="stat"><h3>6</h3><p>Yıl</p></div>
+    </div>
+  </div>
+
+  <!-- SAĞ PANEL -->
+  <div class="profile-right">
+    <h3>Chef<span>Call</span> - Profil Bilgileri</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Ad Soyad</label><input type="text" value="Mehmet Kaya"></div>
+      <div class="form-group"><label>E‑posta</label><input type="email" value="mehmet@chefcall.com"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" value="+90 5xx xxx xx xx"></div>
+      <div class="form-group"><label>Şehir</label><input type="text" value="Ankara"></div>
+      <div class="form-group"><label>Yeni Şifre</label><input type="password" id="pass"><span class="toggle-pass" onclick="togglePass()">👁️</span></div>
+      <div class="form-group"><label>Şifre Tekrar</label><input type="password" id="pass2"></div>
+      <div class="form-group full"><label>Hakkımda</label><textarea rows="4">Özel davetler ve fine-dining menüler konusunda uzman şef.</textarea></div>
+    </div>
+    <a href="eren.html"><button class="save-btn">Bilgileri Kaydet</button></a>
+
+    <!-- REZERVASYON -->
+    
+    <!-- KAZANÇ GRAFİĞİ -->
+    <div class="chart-wrapper">
+      <h4>Kazanç (₺)</h4>
+      <div class="bar" data-value="70"><span>₺7.000</span></div>
+      <div class="bar" data-value="50"><span>₺5.000</span></div>
+      <div class="bar" data-value="90"><span>₺9.000</span></div>
+    </div>
+
+  
+
+    <!-- MOD SWITCH -->
+    <div class="switch-wrapper">
+      <label>Şef / Müşteri Modu:</label>
+      <label class="switch"><input type="checkbox" id="modeSwitch"><span class="slider"></span></label>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// STAR PUAN
+const stars=document.querySelectorAll("#stars i");
+stars.forEach((star,idx)=>{star.addEventListener("click",()=>{stars.forEach(s=>s.classList.remove("active"));for(let i=0;i<=idx;i++){stars[i].classList.add("active");}});});
+
+// MOD SWITCH ALERT
+const modeSwitch=document.getElementById("modeSwitch");
+modeSwitch.addEventListener("change",()=>{alert(modeSwitch.checked?"Şef Modu Aktif":"Müşteri Modu Aktif");});
+
+// PASSWORD TOGGLE
+function togglePass(){
+  const p=document.getElementById("pass");
+  if(p.type==="password"){p.type="text";}else{p.type="password";}
+}
+
+// ANİMASYONLU BAR
+window.addEventListener("load",()=>{
+  const bars=document.querySelectorAll(".bar");
+  bars.forEach(bar=>{
+    let width=0;
+    const target=bar.dataset.value;
+    const span=bar.querySelector("span");
+    const interval=setInterval(()=>{
+      if(width>=target){clearInterval(interval);span.style.opacity=1;} 
+      else {width++;bar.style.width=width+"%";}
+    },15);
+  });
+});
+</script>
+
+</body>
+</html>
